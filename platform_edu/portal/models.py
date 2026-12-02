@@ -563,7 +563,7 @@ class StudentTodo(models.Model):
 class StudentDocument(models.Model):
     name = models.CharField(max_length=255, blank=True, default='')
     document_type = models.CharField(max_length=40, choices=HOME_DOCUMENT_TYPE_CHOICES)
-    document_file = models.FileField(upload_to='home/documents/')
+    document_file = models.FileField(upload_to='home/documents/', max_length=255)
     student = models.ForeignKey(
         PlatformUser,
         on_delete=models.CASCADE,
@@ -976,7 +976,7 @@ class ResultDocument(models.Model):
         related_name='result_documents',
     )
     document_type = models.CharField(max_length=50, choices=RESULT_DOCUMENT_TYPE_CHOICES)
-    document_file = models.FileField(upload_to='results/documents/')
+    document_file = models.FileField(upload_to='results/documents/', max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

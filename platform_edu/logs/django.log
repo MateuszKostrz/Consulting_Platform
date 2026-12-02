@@ -21000,3 +21000,25 @@ django.db.utils.IntegrityError: insert or update on table "portal_tasktrackercel
 DETAIL:  Key (column_id)=(14) is not present in table "portal_tasktrackercolumn".
 
 ERROR 2026-11-25 11:24:23,316 "GET /student-access/tasks-tracker/ HTTP/1.1" 500 130567
+ERROR 2026-12-02 09:58:49,057 Storage can not find an available filename for "home/documents/30_qRtnMpc.11.2026_-_Ryszard_Dąbroś_ZAŚWIADCZENIE_POTWIERDZAJĄCE_UCZĘSZCZANIE_DO_SZKOŁY_ENG.pdf". Please make sure that the corresponding file field allows sufficient "max_length".
+Traceback (most recent call last):
+  File "/Users/mateuszkostrz/Desktop/CONSULTING PLATFORM/Consulting_Platform/virtual2/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateuszkostrz/Desktop/CONSULTING PLATFORM/Consulting_Platform/virtual2/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateuszkostrz/Desktop/CONSULTING PLATFORM/Consulting_Platform/platform_edu/portal/views.py", line 724, in home
+    return _handle_add_home_document(request, platform_user)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateuszkostrz/Desktop/CONSULTING PLATFORM/Consulting_Platform/platform_edu/portal/views.py", line 590, in _handle_add_home_document
+    document.document_file.save(uploaded_file.name, uploaded_file, save=True)
+  File "/Users/mateuszkostrz/Desktop/CONSULTING PLATFORM/Consulting_Platform/virtual2/lib/python3.12/site-packages/django/db/models/fields/files.py", line 98, in save
+    self.name = self.storage.save(name, content, max_length=self.field.max_length)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateuszkostrz/Desktop/CONSULTING PLATFORM/Consulting_Platform/virtual2/lib/python3.12/site-packages/django/core/files/storage/base.py", line 44, in save
+    name = self.get_available_name(name, max_length=max_length)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mateuszkostrz/Desktop/CONSULTING PLATFORM/Consulting_Platform/virtual2/lib/python3.12/site-packages/django/core/files/storage/base.py", line 107, in get_available_name
+    raise SuspiciousFileOperation(
+django.core.exceptions.SuspiciousFileOperation: Storage can not find an available filename for "home/documents/30_qRtnMpc.11.2026_-_Ryszard_Dąbroś_ZAŚWIADCZENIE_POTWIERDZAJĄCE_UCZĘSZCZANIE_DO_SZKOŁY_ENG.pdf". Please make sure that the corresponding file field allows sufficient "max_length".

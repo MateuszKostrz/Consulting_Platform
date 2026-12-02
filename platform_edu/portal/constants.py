@@ -218,6 +218,7 @@ HOME_DOCUMENT_TYPE_CHOICES = [
     ('cv', 'CV'),
     ('transcript', 'Transcript'),
     ('language_certificate', 'Language certificate'),
+    ('proof_of_enrolment', 'Proof of enrolment'),
     ('personal_statement', 'Personal statement'),
     ('reference', 'Reference'),
     ('other', 'Other'),

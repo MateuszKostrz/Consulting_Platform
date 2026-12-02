@@ -1,4 +1,5 @@
 import os
+import uuid
 
 from .constants import (
     ALLOWED_PROFILE_PHOTO_EXTENSIONS,
@@ -24,6 +25,12 @@ def upload_display_name(file_field):
     return os.path.basename(file_field.name)
 
 
+def storage_name_for_upload(uploaded_file):
+    """Short, unique storage name (original name is kept in model display fields)."""
+    ext = os.path.splitext(uploaded_file.name)[1].lower()
+    return f'{uuid.uuid4().hex}{ext}'
+
+
 def clear_file_field(instance, field_name):
     file_field = getattr(instance, field_name)
     if file_field:
@@ -35,7 +42,8 @@ def assign_file_field(instance, field_name, uploaded_file):
         return None
     if getattr(instance, field_name):
         return 'already_exists'
-    getattr(instance, field_name).save(uploaded_file.name, uploaded_file, save=False)
+    storage_name = storage_name_for_upload(uploaded_file)
+    getattr(instance, field_name).save(storage_name, uploaded_file, save=False)
     return None
 
 
@@ -58,7 +66,7 @@ def replace_profile_photo(profile, uploaded_file):
     if error:
         return error
     clear_file_field(profile, 'profile_photo')
-    profile.profile_photo.save(uploaded_file.name, uploaded_file, save=False)
+    profile.profile_photo.save(storage_name_for_upload(uploaded_file), uploaded_file, save=False)
     return None
 
 

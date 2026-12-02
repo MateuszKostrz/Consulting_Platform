@@ -108,6 +108,8 @@ from .upload_utils import (
     can_delete_diagnostic_upload,
     clear_file_field,
     replace_profile_photo,
+    storage_name_for_upload,
+    upload_display_name,
 )
 from .register_utils import (
     _register_form_context,
@@ -577,8 +579,6 @@ def _handle_add_home_document(request, platform_user):
         return redirect('home')
 
     if not name:
-        from .upload_utils import upload_display_name
-
         name = upload_display_name(uploaded_file) or os.path.basename(uploaded_file.name)
 
     document = StudentDocument(
@@ -587,7 +587,7 @@ def _handle_add_home_document(request, platform_user):
         student=student,
         uploaded_by=platform_user,
     )
-    document.document_file.save(uploaded_file.name, uploaded_file, save=True)
+    document.document_file.save(storage_name_for_upload(uploaded_file), uploaded_file, save=True)
     if platform_user.is_student and not is_impersonating(request):
         notify_consultants_of_student_document_upload(document)
     messages.success(request, 'Document uploaded successfully.')
@@ -2077,7 +2077,7 @@ def _handle_results_post(request, profile, is_admin):
             personal_profile=profile,
             document_type=document_type,
         )
-        document.document_file.save(uploaded_file.name, uploaded_file, save=True)
+        document.document_file.save(storage_name_for_upload(uploaded_file), uploaded_file, save=True)
         messages.success(request, 'Document added.')
         return redirect('results')
 
