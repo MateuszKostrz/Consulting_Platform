@@ -79,6 +79,10 @@ ORDER_COLUMNS = [
     "reference",
 ]
 
+# When this row was last written by our sync (not PrestaShop date_upd).
+SYNCED_AT_COLUMN = "synced_at"
+ORDER_DB_COLUMNS = [*ORDER_COLUMNS, SYNCED_AT_COLUMN]
+
 CREATE_ORDERS_TABLE_SQL = f"""
 CREATE TABLE IF NOT EXISTS {ORDERS_TABLE} (
     id BIGINT PRIMARY KEY,
@@ -127,7 +131,8 @@ CREATE TABLE IF NOT EXISTS {ORDERS_TABLE} (
     round_mode BIGINT,
     round_type BIGINT,
     conversion_rate NUMERIC(18, 6),
-    reference BIGINT
+    reference BIGINT,
+    synced_at TIMESTAMP
 );
 """
 
@@ -340,17 +345,26 @@ def fetch_orders_by_ids(
     return normalize_orders_frame(rows)
 
 
+def ensure_orders_table(cur) -> None:
+    cur.execute(CREATE_ORDERS_TABLE_SQL)
+    cur.execute(
+        f"ALTER TABLE {ORDERS_TABLE} ADD COLUMN IF NOT EXISTS {SYNCED_AT_COLUMN} TIMESTAMP"
+    )
+
+
 def upsert_orders_frame(frame: pd.DataFrame, *, db_name: str) -> int:
     if frame.empty:
         return 0
 
-    columns = list(frame.columns)
+    frame = frame.copy()
+    frame[SYNCED_AT_COLUMN] = pd.Timestamp.utcnow().tz_localize(None)
+    columns = ORDER_DB_COLUMNS
     update_columns = [col for col in columns if col != "id"]
     set_clause = ", ".join(f"{col} = EXCLUDED.{col}" for col in update_columns)
 
     with connect(db_name) as conn:
         with conn.cursor() as cur:
-            cur.execute(CREATE_ORDERS_TABLE_SQL)
+            ensure_orders_table(cur)
             rows = [tuple(row[col] for col in columns) for _, row in frame.iterrows()]
             upsert_sql = f"""
                 INSERT INTO {ORDERS_TABLE} ({', '.join(columns)})

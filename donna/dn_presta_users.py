@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS {TABLE_NAME} (
     total_ordered NUMERIC(18, 2) NOT NULL DEFAULT 0,
     order_count INTEGER NOT NULL DEFAULT 0,
     newsletter BOOLEAN NOT NULL DEFAULT FALSE,
-    last_update TIMESTAMP
+    last_update TIMESTAMP  -- last sync from PrestaShop API into Postgres (same idea as synced_at on orders)
 );
 """
 

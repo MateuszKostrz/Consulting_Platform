@@ -94,7 +94,8 @@ CREATE TABLE IF NOT EXISTS {DETAILED_TABLE} (
     line_product_price NUMERIC(18, 6),
     line_id_customization BIGINT,
     line_unit_price_tax_incl NUMERIC(18, 6),
-    line_unit_price_tax_excl NUMERIC(18, 6)
+    line_unit_price_tax_excl NUMERIC(18, 6),
+    synced_at TIMESTAMP
 );
 """
 
@@ -165,6 +166,9 @@ LINE_FIELDS = [
 ]
 
 DETAILED_COLUMNS = [name for name, _ in ORDER_HEADER_FIELDS] + [name for name, _ in LINE_FIELDS]
+
+SYNCED_AT_COLUMN = "synced_at"
+DETAILED_DB_COLUMNS = [*DETAILED_COLUMNS, SYNCED_AT_COLUMN]
 
 
 def resolve_env_file() -> Path:
@@ -290,8 +294,15 @@ def rows_from_order_detail(detail: dict[str, Any]) -> list[dict[str, Any]]:
 def normalize_detailed_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
     frame = pd.DataFrame(rows, columns=DETAILED_COLUMNS)
 
-    for col in ("order_date_add", "order_date_upd", "order_invoice_date", "order_delivery_date"):
-        frame[col] = pd.to_datetime(frame[col], errors="coerce")
+    for col in (
+        "order_date_add",
+        "order_date_upd",
+        "order_invoice_date",
+        "order_delivery_date",
+        SYNCED_AT_COLUMN,
+    ):
+        if col in frame.columns:
+            frame[col] = pd.to_datetime(frame[col], errors="coerce")
 
     int_cols = [
         col
@@ -346,11 +357,27 @@ def fetch_all_line_rows(
     return rows
 
 
+def ensure_detailed_table(cur) -> None:
+    cur.execute(CREATE_DETAILED_TABLE_SQL)
+    cur.execute(
+        f"ALTER TABLE {DETAILED_TABLE} ADD COLUMN IF NOT EXISTS {SYNCED_AT_COLUMN} TIMESTAMP"
+    )
+
+
+def _prepare_detailed_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    if frame.empty:
+        return frame
+    out = frame.copy()
+    out[SYNCED_AT_COLUMN] = pd.Timestamp.utcnow().tz_localize(None)
+    return out
+
+
 def _insert_detailed_frame(cur, frame: pd.DataFrame) -> int:
     if frame.empty:
         return 0
 
-    columns = list(frame.columns)
+    frame = _prepare_detailed_frame(frame)
+    columns = DETAILED_DB_COLUMNS
     insert_sql = f"""
         INSERT INTO {DETAILED_TABLE} ({', '.join(columns)})
         VALUES %s
@@ -368,7 +395,7 @@ def reload_detailed_orders(
 ) -> int:
     with connect(db_name) as conn:
         with conn.cursor() as cur:
-            cur.execute(CREATE_DETAILED_TABLE_SQL)
+            ensure_detailed_table(cur)
             cur.execute(f"TRUNCATE TABLE {DETAILED_TABLE}")
             inserted = _insert_detailed_frame(cur, frame)
         conn.commit()
@@ -383,7 +410,7 @@ def upsert_detailed_orders(
 ) -> int:
     with connect(db_name) as conn:
         with conn.cursor() as cur:
-            cur.execute(CREATE_DETAILED_TABLE_SQL)
+            ensure_detailed_table(cur)
             if order_ids:
                 cur.execute(
                     f"DELETE FROM {DETAILED_TABLE} WHERE order_id = ANY(%s)",
