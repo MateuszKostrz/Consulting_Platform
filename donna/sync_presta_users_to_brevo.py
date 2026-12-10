@@ -100,7 +100,14 @@ def load_presta_users(
     if newsletter_only:
         clauses.append("newsletter IS TRUE")
 
-    order_by = "customer_id" if all_contacts else "last_order_date DESC NULLS LAST"
+    # Same email can map to several Presta customer_ids; keep the row with orders/stats.
+    if all_contacts:
+        order_by = (
+            "order_count DESC, last_order_date DESC NULLS LAST, "
+            "total_ordered DESC, customer_id DESC"
+        )
+    else:
+        order_by = "last_order_date DESC NULLS LAST"
     limit_sql = f"LIMIT {int(limit)}" if limit is not None else ""
     query = f"""
         SELECT
