@@ -1,0 +1,1270 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 33,
+    "fields": {
+      "id": 33,
+      "password": "pbkdf2_sha256$1200000$z0NCALVYJvCW5Nc2vcsnss$Bf6UXYUSu01l8ZYcs4JZNDA7QwabSPG+g5Gwgcoa2n0=",
+      "last_login": "2026-12-08T17:04:04.842196+00:00",
+      "is_superuser": false,
+      "username": "mateuszstolarski3@gmail.com",
+      "first_name": "Mateusz",
+      "last_name": "Stolarski",
+      "email": "mateuszstolarski3@gmail.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-07-29T06:14:25.725713+00:00"
+    }
+  },
+  {
+    "model": "portal.platformuser",
+    "pk": 33,
+    "fields": {
+      "id": 33,
+      "user": {
+        "type": "model",
+        "model": "auth.user",
+        "pk": 33
+      },
+      "first_name": "Mateusz",
+      "last_name": "Stolarski",
+      "email": "mateuszstolarski3@gmail.com",
+      "role": "student",
+      "application_type": "bachelor",
+      "account_created_at": "2026-07-29T06:14:25.725713+00:00",
+      "visible_password": "Edunade2020",
+      "created_at": "2026-12-09T12:07:45.607145+00:00",
+      "updated_at": "2026-12-09T12:07:45.607173+00:00"
+    }
+  },
+  {
+    "model": "portal.personalprofile",
+    "pk": 52,
+    "fields": {
+      "id": 52,
+      "platform_user": {
+        "type": "model",
+        "model": "portal.platformuser",
+        "pk": 33
+      },
+      "session_key": null,
+      "address": "Szeroka 52/54\r\nGdańsk\r\nPoland\r\n80-835",
+      "personal_email": "mateuszstolarski3@gmail.com",
+      "edunade_email": "mateusz.stolarski1@outlook.com",
+      "phone_number": "+48 790 800 847",
+      "parent_first_name": "Jacek",
+      "parent_last_name": "Stolarski",
+      "parent_email": "stolarski.gdansk@gmail.com",
+      "parent_phone": "+48 606 339 059",
+      "parent2_first_name": "Anita",
+      "parent2_last_name": "Stolarska",
+      "parent2_email": "anita.mateusiak@wp.pl",
+      "parent2_phone": "+48 728 388 465",
+      "nationality": "Poland",
+      "passport_number": "FD4577599",
+      "school_name": "X Liceum Ogólnokształcące Dwujęzyczne im. Lecha Bądkowskiego w Gdańsku",
+      "school_address": "-",
+      "profile_photo": "personal/profile_photos/WhatsApp_Image_2026-10-01_at_18.53.38.jpeg",
+      "curriculum": "Other",
+      "curriculum_other": "Polish Matura",
+      "graduation_year": "2027",
+      "subjects": "History|HL, English B|HL",
+      "created_at": "2026-12-09T12:07:45.724469+00:00",
+      "updated_at": "2026-12-09T12:07:45.724502+00:00"
+    }
+  },
+  {
+    "model": "portal.academicprofile",
+    "pk": 38,
+    "fields": {
+      "id": 38,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "predicted_grades": "Not specified.",
+      "standardized_tests": "",
+      "extracurricular_activities": "",
+      "awards_competitions": "",
+      "transcripts": null,
+      "cv_upload": null,
+      "personal_statement_upload": null,
+      "intended_course_interests": "Most interested in Netherlands. Dream Course: PPLE (Politics, Psychology, Law and Economics)",
+      "country_preferences": "Netherlands, Spain, Sweden, Belgium",
+      "primary_course_preference": "",
+      "secondary_course_preference": "International relations, politology",
+      "excluded_countries_cities": "UK, China, USA, Japan, Vietnam, Asia",
+      "budget_expectations": "",
+      "budget_currency": "USD",
+      "parent_input": "",
+      "career_goals": "",
+      "personal_statement_assessment": {},
+      "created_at": "2026-12-09T12:07:45.845314+00:00",
+      "updated_at": "2026-12-09T12:07:45.845346+00:00"
+    }
+  },
+  {
+    "model": "portal.academicactivityentry",
+    "pk": 935,
+    "fields": {
+      "id": 935,
+      "academic_profile": {
+        "type": "model",
+        "model": "portal.academicprofile",
+        "pk": 38
+      },
+      "category": "extracurricular",
+      "sort_order": 1,
+      "name": "Musical Qualification",
+      "date": "2014-2020",
+      "location": "Gdańsk",
+      "description": "Completing I step of musical school learning - how to play on trumpet and piano",
+      "created_at": "2026-12-09T12:07:45.968451+00:00",
+      "updated_at": "2026-12-09T12:07:45.968485+00:00"
+    }
+  },
+  {
+    "model": "portal.academicactivityentry",
+    "pk": 936,
+    "fields": {
+      "id": 936,
+      "academic_profile": {
+        "type": "model",
+        "model": "portal.academicprofile",
+        "pk": 38
+      },
+      "category": "extracurricular",
+      "sort_order": 2,
+      "name": "Volunteering",
+      "date": "2022",
+      "location": "Gdańsk",
+      "description": "Ukraine War - Support",
+      "created_at": "2026-12-09T12:07:46.133004+00:00",
+      "updated_at": "2026-12-09T12:07:46.133149+00:00"
+    }
+  },
+  {
+    "model": "portal.academicactivityentry",
+    "pk": 937,
+    "fields": {
+      "id": 937,
+      "academic_profile": {
+        "type": "model",
+        "model": "portal.academicprofile",
+        "pk": 38
+      },
+      "category": "extracurricular",
+      "sort_order": 3,
+      "name": "Volunteer",
+      "date": "2023 - Now",
+      "location": "Gdańsk",
+      "description": "Serving viewers at concerts of a Gedanensis Band",
+      "created_at": "2026-12-09T12:07:46.250041+00:00",
+      "updated_at": "2026-12-09T12:07:46.250063+00:00"
+    }
+  },
+  {
+    "model": "portal.academicactivityentry",
+    "pk": 938,
+    "fields": {
+      "id": 938,
+      "academic_profile": {
+        "type": "model",
+        "model": "portal.academicprofile",
+        "pk": 38
+      },
+      "category": "extracurricular",
+      "sort_order": 4,
+      "name": "PET Certificate",
+      "date": "2020",
+      "location": "Gdańsk",
+      "description": "-",
+      "created_at": "2026-12-09T12:07:46.364935+00:00",
+      "updated_at": "2026-12-09T12:07:46.364944+00:00"
+    }
+  },
+  {
+    "model": "portal.academicactivityentry",
+    "pk": 939,
+    "fields": {
+      "id": 939,
+      "academic_profile": {
+        "type": "model",
+        "model": "portal.academicprofile",
+        "pk": 38
+      },
+      "category": "extracurricular",
+      "sort_order": 5,
+      "name": "Exchange in Germany",
+      "date": "2021",
+      "location": "Germany",
+      "description": "Exchange in sister-partnership town in Germany",
+      "created_at": "2026-12-09T12:07:46.481739+00:00",
+      "updated_at": "2026-12-09T12:07:46.481753+00:00"
+    }
+  },
+  {
+    "model": "portal.referencecontact",
+    "pk": 113,
+    "fields": {
+      "id": 113,
+      "academic_profile": {
+        "type": "model",
+        "model": "portal.academicprofile",
+        "pk": 38
+      },
+      "sort_order": 1,
+      "name": "Mateusz Stolarski",
+      "position": "Szeroka 52/54 2",
+      "email": "mateuszstolarski3@gmail.com",
+      "institution": "X Liceum Ogólnokształcące Dwujęzyczne im. Lecha Bądkowskiego w Gdańsku",
+      "phone": "790800847",
+      "relation_to_student": "",
+      "created_at": "2026-12-09T12:07:46.660754+00:00",
+      "updated_at": "2026-12-09T12:07:46.660790+00:00"
+    }
+  },
+  {
+    "model": "portal.diagnosticstage",
+    "pk": 69,
+    "fields": {
+      "id": 69,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "stage_key": "readiness",
+      "sort_order": 1,
+      "template_file": null,
+      "student_submission": null,
+      "admin_document": null,
+      "student_submitted_at": null,
+      "created_at": "2026-12-09T12:07:46.781005+00:00",
+      "updated_at": "2026-12-09T12:07:46.781018+00:00"
+    }
+  },
+  {
+    "model": "portal.diagnosticstage",
+    "pk": 70,
+    "fields": {
+      "id": 70,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "stage_key": "test",
+      "sort_order": 2,
+      "template_file": null,
+      "student_submission": null,
+      "admin_document": null,
+      "student_submitted_at": null,
+      "created_at": "2026-12-09T12:07:46.899845+00:00",
+      "updated_at": "2026-12-09T12:07:46.899856+00:00"
+    }
+  },
+  {
+    "model": "portal.diagnosticstage",
+    "pk": 71,
+    "fields": {
+      "id": 71,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "stage_key": "report",
+      "sort_order": 3,
+      "template_file": null,
+      "student_submission": null,
+      "admin_document": null,
+      "student_submitted_at": null,
+      "created_at": "2026-12-09T12:07:47.016954+00:00",
+      "updated_at": "2026-12-09T12:07:47.016979+00:00"
+    }
+  },
+  {
+    "model": "portal.portfoliodesign",
+    "pk": 26,
+    "fields": {
+      "id": 26,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "google_doc_url": "https://docs.google.com/document/d/1MnrA0OxykrCsStnL3CIlMbpV6d_9nwm9/edit?usp=drive_web&ouid=107846531404670849608&rtpof=true",
+      "student_comments": "",
+      "is_unlocked": true,
+      "created_at": "2026-12-09T12:07:47.181804+00:00",
+      "updated_at": "2026-12-09T12:07:47.181825+00:00"
+    }
+  },
+  {
+    "model": "portal.strategicapplication",
+    "pk": 23,
+    "fields": {
+      "id": 23,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "is_unlocked": true,
+      "choices_approved_at": null,
+      "created_at": "2026-12-09T12:07:47.299543+00:00",
+      "updated_at": "2026-12-09T12:07:47.299580+00:00"
+    }
+  },
+  {
+    "model": "portal.profilenarrative",
+    "pk": 23,
+    "fields": {
+      "id": 23,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "is_unlocked": true,
+      "personal_statement_google_doc_url": "https://docs.google.com/document/d/1naL7zsPQiFf_YQ7fbJzLYt3QsMvr_XxG/edit",
+      "cv_google_doc_url": "",
+      "application_essays_google_doc_url": "",
+      "document_links": {
+        "personal_statement": [
+          {
+            "url": "https://docs.google.com/document/d/1naL7zsPQiFf_YQ7fbJzLYt3QsMvr_XxG/edit",
+            "title": "Personal Statement"
+          }
+        ]
+      },
+      "created_at": "2026-12-09T12:07:47.417044+00:00",
+      "updated_at": "2026-12-09T12:07:47.417061+00:00"
+    }
+  },
+  {
+    "model": "portal.applicationlogistics",
+    "pk": 18,
+    "fields": {
+      "id": 18,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "is_unlocked": true,
+      "created_at": "2026-12-09T12:07:47.532883+00:00",
+      "updated_at": "2026-12-09T12:07:47.532888+00:00"
+    }
+  },
+  {
+    "model": "portal.interviewpreparation",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "is_unlocked": false,
+      "created_at": "2026-12-09T12:07:47.705195+00:00",
+      "updated_at": "2026-12-09T12:07:47.705294+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 74,
+    "fields": {
+      "id": 74,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "University of Amsterdam",
+      "country": "Netherlands",
+      "degree": "PPLE",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-02-01",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "very_risky",
+      "sort_order": 1,
+      "created_at": "2026-12-09T12:07:47.823283+00:00",
+      "updated_at": "2026-12-09T12:07:47.823312+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 75,
+    "fields": {
+      "id": 75,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "Groningen University",
+      "country": "Netherlands",
+      "degree": "International Relations and International Organizations",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-01-15",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "risky",
+      "sort_order": 2,
+      "created_at": "2026-12-09T12:07:47.946151+00:00",
+      "updated_at": "2026-12-09T12:07:47.946190+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 76,
+    "fields": {
+      "id": 76,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "University of Amsterdam",
+      "country": "Netherlands",
+      "degree": "European Studies",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-05-01",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "risky",
+      "sort_order": 3,
+      "created_at": "2026-12-09T12:07:48.063989+00:00",
+      "updated_at": "2026-12-09T12:07:48.064015+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 77,
+    "fields": {
+      "id": 77,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "University of Gothenburg",
+      "country": "Sweden",
+      "degree": "International Relations",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-01-15",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "realistic",
+      "sort_order": 4,
+      "created_at": "2026-12-09T12:07:48.227706+00:00",
+      "updated_at": "2026-12-09T12:07:48.227735+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 78,
+    "fields": {
+      "id": 78,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "Universidad Carlos III de Madrid",
+      "country": "Spain",
+      "degree": "International Studies",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-02-05",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "realistic",
+      "sort_order": 5,
+      "created_at": "2026-12-09T12:07:48.346335+00:00",
+      "updated_at": "2026-12-09T12:07:48.346362+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 79,
+    "fields": {
+      "id": 79,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "Central European University",
+      "country": "Austria",
+      "degree": "Bachelor of Arts in Philosophy, Politics and Economics",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-04-15",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "realistic",
+      "sort_order": 6,
+      "created_at": "2026-12-09T12:07:48.464174+00:00",
+      "updated_at": "2026-12-09T12:07:48.464206+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 80,
+    "fields": {
+      "id": 80,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "Stockholm University",
+      "country": "Sweden",
+      "degree": "Political Science and Regional Studies",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-01-15",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "realistic",
+      "sort_order": 7,
+      "created_at": "2026-12-09T12:07:48.586335+00:00",
+      "updated_at": "2026-12-09T12:07:48.586360+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 81,
+    "fields": {
+      "id": 81,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "Universidad Europea",
+      "country": "Spain",
+      "degree": "International Relations",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-06-30",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "realistic",
+      "sort_order": 8,
+      "created_at": "2026-12-09T12:07:48.753950+00:00",
+      "updated_at": "2026-12-09T12:07:48.754040+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 82,
+    "fields": {
+      "id": 82,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "Brussels School of Governance",
+      "country": "Belgium",
+      "degree": "International Relations",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-06-30",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "safe",
+      "sort_order": 9,
+      "created_at": "2026-12-09T12:07:48.871765+00:00",
+      "updated_at": "2026-12-09T12:07:48.871795+00:00"
+    }
+  },
+  {
+    "model": "portal.universitychoice",
+    "pk": 83,
+    "fields": {
+      "id": 83,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "university_name": "Vrije Universiteit",
+      "country": "Netherlands",
+      "degree": "Global Politics",
+      "comments": "",
+      "comments_preview_rows": 4,
+      "due_date": "2027-05-01",
+      "due_time": null,
+      "due_timezone": "",
+      "riskiness": "safe",
+      "sort_order": 10,
+      "created_at": "2026-12-09T12:07:48.991334+00:00",
+      "updated_at": "2026-12-09T12:07:48.991365+00:00"
+    }
+  },
+  {
+    "model": "portal.applicationlogisticsportal",
+    "pk": 44,
+    "fields": {
+      "id": 44,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "portal_name": "Email",
+      "portal_link": "https://outlook.live.com/mail/0/",
+      "username": "mateusz.stolarski1@outlook.com",
+      "password": "Edunade2027",
+      "comments": "",
+      "sort_order": 1,
+      "created_at": "2026-12-09T12:07:49.110629+00:00",
+      "updated_at": "2026-12-09T12:07:49.110664+00:00"
+    }
+  },
+  {
+    "model": "portal.applicationlogisticsportal",
+    "pk": 45,
+    "fields": {
+      "id": 45,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "portal_name": "Studielink",
+      "portal_link": "https://www.studielink.nl/",
+      "username": "mateusz.stolarski1@outlook.com",
+      "password": "Edunade2027!",
+      "comments": "Use email (not SMS) for verification code\r\n\r\nVjre, Groningen, UvA (Euro S. + PPLE) requested",
+      "sort_order": 2,
+      "created_at": "2026-12-09T12:07:49.277983+00:00",
+      "updated_at": "2026-12-09T12:07:49.278006+00:00"
+    }
+  },
+  {
+    "model": "portal.applicationlogisticsportal",
+    "pk": 46,
+    "fields": {
+      "id": 46,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "portal_name": "Groningen",
+      "portal_link": "https://progresswww.nl/rug/",
+      "username": "S6919669",
+      "password": "Edunade20272027!",
+      "comments": "Statement of enrolment, pay",
+      "sort_order": 3,
+      "created_at": "2026-12-09T12:07:49.394360+00:00",
+      "updated_at": "2026-12-09T12:07:49.394374+00:00"
+    }
+  },
+  {
+    "model": "portal.applicationlogisticsportal",
+    "pk": 47,
+    "fields": {
+      "id": 47,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "portal_name": "Vrje",
+      "portal_link": "https://vu.nl/en/dashboard/services/registration",
+      "username": "xic026",
+      "password": "Edunade2027!",
+      "comments": "No. 2944551\r\n\r\nVU Form, Study Choice questionnaire; pay",
+      "sort_order": 4,
+      "created_at": "2026-12-09T12:07:49.512353+00:00",
+      "updated_at": "2026-12-09T12:07:49.512383+00:00"
+    }
+  },
+  {
+    "model": "portal.applicationlogisticsportal",
+    "pk": 48,
+    "fields": {
+      "id": 48,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "portal_name": "Universities Sweden",
+      "portal_link": "https://www.universityadmissions.se/",
+      "username": "mateusz.stolarski1@outlook.com",
+      "password": "Edunade2027!",
+      "comments": "Gothenburg University; Stockholm University",
+      "sort_order": 5,
+      "created_at": "2026-12-09T12:07:49.628314+00:00",
+      "updated_at": "2026-12-09T12:07:49.628336+00:00"
+    }
+  },
+  {
+    "model": "portal.interviewprepsession",
+    "pk": 22,
+    "fields": {
+      "id": 22,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "slot": 1,
+      "meeting_link": "",
+      "feedback_file": null,
+      "created_at": "2026-12-09T12:07:49.799481+00:00",
+      "updated_at": "2026-12-09T12:07:49.799505+00:00"
+    }
+  },
+  {
+    "model": "portal.interviewprepsession",
+    "pk": 23,
+    "fields": {
+      "id": 23,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "slot": 2,
+      "meeting_link": "",
+      "feedback_file": null,
+      "created_at": "2026-12-09T12:07:49.916701+00:00",
+      "updated_at": "2026-12-09T12:07:49.916727+00:00"
+    }
+  },
+  {
+    "model": "portal.interviewprepsession",
+    "pk": 24,
+    "fields": {
+      "id": 24,
+      "personal_profile": {
+        "type": "model",
+        "model": "portal.personalprofile",
+        "pk": 52
+      },
+      "slot": 3,
+      "meeting_link": "",
+      "feedback_file": null,
+      "created_at": "2026-12-09T12:07:50.033725+00:00",
+      "updated_at": "2026-12-09T12:07:50.033754+00:00"
+    }
+  },
+  {
+    "model": "portal.studentsectionaccess",
+    "pk": 21,
+    "fields": {
+      "id": 21,
+      "platform_user": {
+        "type": "model",
+        "model": "portal.platformuser",
+        "pk": 33
+      },
+      "personal_information": null,
+      "academic_profile": null,
+      "self_assessment": null,
+      "diagnostics": null,
+      "portfolio_design": true,
+      "strategic_application": true,
+      "profile_narrative": true,
+      "application_logistics": true,
+      "interview_preparation": null,
+      "offers": null,
+      "results": null,
+      "created_at": "2026-12-09T12:07:50.150353+00:00",
+      "updated_at": "2026-12-09T12:07:50.150377+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackerrow",
+    "pk": 21,
+    "fields": {
+      "id": 21,
+      "student": {
+        "type": "model",
+        "model": "portal.platformuser",
+        "pk": 33
+      },
+      "assignee": "",
+      "sort_order": 2,
+      "created_at": "2026-12-09T12:07:50.324627+00:00",
+      "updated_at": "2026-12-09T12:07:50.324644+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 374,
+    "fields": {
+      "id": 374,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Onboarding Meeting",
+        "sort_order": 0
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:50.559890+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 375,
+    "fields": {
+      "id": 375,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Forms Sent",
+        "sort_order": 1
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:50.847753+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 376,
+    "fields": {
+      "id": 376,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Diagnostic",
+        "sort_order": 2
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:51.077592+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 377,
+    "fields": {
+      "id": 377,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Achievements",
+        "sort_order": 3
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:51.373615+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 378,
+    "fields": {
+      "id": 378,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Research",
+        "sort_order": 4
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:51.610907+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 379,
+    "fields": {
+      "id": 379,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Choices Made",
+        "sort_order": 5
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:51.901256+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 380,
+    "fields": {
+      "id": 380,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "PS",
+        "sort_order": 6
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:52.138678+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 381,
+    "fields": {
+      "id": 381,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "CV",
+        "sort_order": 8
+      },
+      "status": "not_started",
+      "updated_at": "2026-12-09T12:07:52.424432+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 382,
+    "fields": {
+      "id": 382,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Application Portals",
+        "sort_order": 10
+      },
+      "status": "in_progress",
+      "updated_at": "2026-12-09T12:07:52.669056+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 383,
+    "fields": {
+      "id": 383,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Email Created",
+        "sort_order": 7
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:52.946111+00:00"
+    }
+  },
+  {
+    "model": "portal.tasktrackercell",
+    "pk": 384,
+    "fields": {
+      "id": 384,
+      "row": {
+        "type": "model",
+        "model": "portal.tasktrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "task_tracker_column",
+        "name": "Docs",
+        "sort_order": 9
+      },
+      "status": "in_progress",
+      "updated_at": "2026-12-09T12:07:53.179141+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackerrow",
+    "pk": 21,
+    "fields": {
+      "id": 21,
+      "student": {
+        "type": "model",
+        "model": "portal.platformuser",
+        "pk": 33
+      },
+      "assignee": "",
+      "sort_order": 0,
+      "created_at": "2026-12-09T12:07:53.294813+00:00",
+      "updated_at": "2026-12-09T12:07:53.294834+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackercell",
+    "pk": 215,
+    "fields": {
+      "id": 215,
+      "row": {
+        "type": "model",
+        "model": "portal.documenttrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "document_tracker_column",
+        "name": "Passport",
+        "sort_order": 0
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:53.593233+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackercell",
+    "pk": 216,
+    "fields": {
+      "id": 216,
+      "row": {
+        "type": "model",
+        "model": "portal.documenttrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "document_tracker_column",
+        "name": "PS Form",
+        "sort_order": 1
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:54.200532+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackercell",
+    "pk": 217,
+    "fields": {
+      "id": 217,
+      "row": {
+        "type": "model",
+        "model": "portal.documenttrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "document_tracker_column",
+        "name": "Predicted Grades",
+        "sort_order": 2
+      },
+      "status": "not_sent",
+      "updated_at": "2026-12-09T12:07:54.519694+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackercell",
+    "pk": 218,
+    "fields": {
+      "id": 218,
+      "row": {
+        "type": "model",
+        "model": "portal.documenttrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "document_tracker_column",
+        "name": "Transcripts",
+        "sort_order": 3
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:54.769300+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackercell",
+    "pk": 219,
+    "fields": {
+      "id": 219,
+      "row": {
+        "type": "model",
+        "model": "portal.documenttrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "document_tracker_column",
+        "name": "Statement",
+        "sort_order": 4
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:55.039811+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackercell",
+    "pk": 220,
+    "fields": {
+      "id": 220,
+      "row": {
+        "type": "model",
+        "model": "portal.documenttrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "document_tracker_column",
+        "name": "Recommendation Letters",
+        "sort_order": 5
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:56.435502+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackercell",
+    "pk": 221,
+    "fields": {
+      "id": 221,
+      "row": {
+        "type": "model",
+        "model": "portal.documenttrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "document_tracker_column",
+        "name": "English Exam",
+        "sort_order": 6
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:57.870148+00:00"
+    }
+  },
+  {
+    "model": "portal.documenttrackercell",
+    "pk": 222,
+    "fields": {
+      "id": 222,
+      "row": {
+        "type": "model",
+        "model": "portal.documenttrackerrow",
+        "pk": 21
+      },
+      "column": {
+        "type": "document_tracker_column",
+        "name": "Picture",
+        "sort_order": 7
+      },
+      "status": "done",
+      "updated_at": "2026-12-09T12:07:58.191283+00:00"
+    }
+  },
+  {
+    "model": "portal.studentdocument",
+    "pk": 138,
+    "fields": {
+      "id": 138,
+      "name": "STOLARSKI_Passport.pdf",
+      "document_type": "passport",
+      "document_file": "home/documents/STOLARSKI_Passport.pdf",
+      "student": {
+        "type": "model",
+        "model": "portal.platformuser",
+        "pk": 33
+      },
+      "uploaded_by": {
+        "type": "platform_user_email",
+        "email": "mateusz.kostrz@edunade.com"
+      },
+      "created_at": "2026-12-09T12:07:58.437443+00:00",
+      "updated_at": "2026-12-09T12:07:58.437454+00:00"
+    }
+  },
+  {
+    "model": "portal.studentdocument",
+    "pk": 139,
+    "fields": {
+      "id": 139,
+      "name": "Mati_IELTS.pdf",
+      "document_type": "language_certificate",
+      "document_file": "home/documents/Mati_IELTS.pdf",
+      "student": {
+        "type": "model",
+        "model": "portal.platformuser",
+        "pk": 33
+      },
+      "uploaded_by": {
+        "type": "platform_user_email",
+        "email": "mateusz.kostrz@edunade.com"
+      },
+      "created_at": "2026-12-09T12:07:58.711856+00:00",
+      "updated_at": "2026-12-09T12:07:58.711894+00:00"
+    }
+  },
+  {
+    "model": "portal.studentdocument",
+    "pk": 140,
+    "fields": {
+      "id": 140,
+      "name": "M.S_-_Transcripts.pdf",
+      "document_type": "transcript",
+      "document_file": "home/documents/M.S_-_Transcripts.pdf",
+      "student": {
+        "type": "model",
+        "model": "portal.platformuser",
+        "pk": 33
+      },
+      "uploaded_by": {
+        "type": "platform_user_email",
+        "email": "mateusz.kostrz@edunade.com"
+      },
+      "created_at": "2026-12-09T12:07:58.961712+00:00",
+      "updated_at": "2026-12-09T12:07:58.961738+00:00"
+    }
+  },
+  {
+    "model": "portal.studentdocument",
+    "pk": 141,
+    "fields": {
+      "id": 141,
+      "name": "Cappella_Recommendation_-_Mateusz_Stolarski.pdf",
+      "document_type": "other",
+      "document_file": "home/documents/Cappella_Recommendation_-_Mateusz_Stolarski.pdf",
+      "student": {
+        "type": "model",
+        "model": "portal.platformuser",
+        "pk": 33
+      },
+      "uploaded_by": {
+        "type": "platform_user_email",
+        "email": "mateusz.kostrz@edunade.com"
+      },
+      "created_at": "2026-12-09T12:07:59.237609+00:00",
+      "updated_at": "2026-12-09T12:07:59.237625+00:00"
+    }
+  }
+]

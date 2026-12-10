@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from .constants import MAX_PLATFORM_URL_LENGTH
+
 NARRATIVE_LINK_SECTIONS: tuple[tuple[str, str], ...] = (
     ('personal_statement', 'Personal Statement'),
     ('cv', 'CV'),
@@ -32,7 +34,7 @@ def _clean_link_item(raw: dict[str, Any] | None, *, section_key: str) -> dict[st
         return None
     if not title:
         title = SECTION_DEFAULT_TITLE.get(section_key, 'Document')
-    return {'title': title[:200], 'url': url[:500]}
+    return {'title': title[:200], 'url': url[:MAX_PLATFORM_URL_LENGTH]}
 
 
 def links_from_document_links_json(
@@ -97,7 +99,7 @@ def parse_narrative_links_post(post, section_key: str) -> list[dict[str, str]]:
             url = ''
         if not title:
             title = SECTION_DEFAULT_TITLE.get(section_key, 'Document')
-        links.append({'title': title[:200], 'url': url[:500]})
+        links.append({'title': title[:200], 'url': url[:MAX_PLATFORM_URL_LENGTH]})
     return links
 
 

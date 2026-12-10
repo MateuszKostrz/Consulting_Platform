@@ -9,6 +9,10 @@ User = get_user_model()
 
 @receiver(post_save, sender=User)
 def sync_platform_user_from_auth_user(sender, instance, **kwargs):
+    from .student_snapshot import snapshot_import_active
+
+    if snapshot_import_active():
+        return
     try:
         platform_user = instance.platform_account
     except PlatformUser.DoesNotExist:
@@ -25,6 +29,10 @@ def sync_platform_user_from_auth_user(sender, instance, **kwargs):
 
 @receiver(post_save, sender=PlatformUser)
 def ensure_student_personal_profile_exists(sender, instance, **kwargs):
+    from .student_snapshot import snapshot_import_active
+
+    if snapshot_import_active():
+        return
     if instance.role != PlatformUser.Role.STUDENT:
         return
     PersonalProfile.objects.get_or_create(
@@ -38,6 +46,10 @@ def ensure_student_personal_profile_exists(sender, instance, **kwargs):
 
 @receiver(post_save, sender=PlatformUser)
 def ensure_new_student_on_admin_trackers(sender, instance, created, **kwargs):
+    from .student_snapshot import snapshot_import_active
+
+    if snapshot_import_active():
+        return
     if not created or instance.role != PlatformUser.Role.STUDENT:
         return
     from .document_tracker import ensure_student_on_document_tracker

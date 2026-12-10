@@ -101,6 +101,7 @@ from .models import (
     UniversityChoice,
     PortfolioDesignElement,
 )
+from .url_validation import platform_url_length_error
 from .upload_utils import (
     ACADEMIC_UPLOAD_FIELDS,
     assign_file_field,
@@ -439,8 +440,9 @@ def _validate_todo_form(request):
         errors.append('A valid deadline date is required.')
 
     link = _normalize_todo_link(link_raw)
-    if link_raw and not link:
-        errors.append('Please enter a valid hyperlink.')
+    link_length_error = platform_url_length_error(link, field_label='Link')
+    if link_length_error:
+        errors.append(link_length_error)
 
     student = None
     if not student_id:
@@ -1220,7 +1222,12 @@ def portfolio_design(request):
             messages.error(request, 'You do not have permission to change these settings.')
             return redirect('portfolio-design')
 
-        portfolio.google_doc_url = request.POST.get('google_doc_url', '').strip()
+        google_doc_url = request.POST.get('google_doc_url', '').strip()
+        length_error = platform_url_length_error(google_doc_url, field_label='Google Doc link')
+        if length_error:
+            messages.error(request, length_error)
+            return redirect('portfolio-design')
+        portfolio.google_doc_url = google_doc_url
         portfolio.student_comments = request.POST.get('student_comments', '').strip()
         portfolio.save()
         messages.success(request, 'Portfolio Design saved.')
@@ -1594,6 +1601,17 @@ def _validate_application_logistics_portal_post(request):
     if portal_link and not portal_link.startswith(('http://', 'https://')):
         errors.append('Portal link must start with http:// or https://.')
 
+    link_length_error = platform_url_length_error(portal_link, field_label='Portal link')
+    if link_length_error:
+        errors.append(link_length_error)
+
+    if len(portal_name) > 200:
+        errors.append('Portal name must be 200 characters or fewer.')
+    if len(username) > 200:
+        errors.append('Username must be 200 characters or fewer.')
+    if len(password) > 200:
+        errors.append('Password must be 200 characters or fewer.')
+
     return errors, {
         'portal_name': portal_name,
         'portal_link': portal_link,
@@ -1764,7 +1782,12 @@ def _handle_interview_preparation_post(request, profile, preparation, is_admin):
         return redirect('interview-preparation')
 
     if action == 'save_meeting_link':
-        session.meeting_link = request.POST.get('meeting_link', '').strip()
+        meeting_link = request.POST.get('meeting_link', '').strip()
+        length_error = platform_url_length_error(meeting_link, field_label='Meeting link')
+        if length_error:
+            messages.error(request, length_error)
+            return redirect('interview-preparation')
+        session.meeting_link = meeting_link
         session.save()
         messages.success(request, f'Session {session.slot} meeting link saved.')
         return redirect('interview-preparation')

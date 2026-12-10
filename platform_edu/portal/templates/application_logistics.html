@@ -86,7 +86,7 @@
                   </div>
                   <div class="col-md-3">
                     <label for="portal_link" class="form-label">Portal link</label>
-                    <input type="url" class="form-control" id="portal_link" name="portal_link" placeholder="https://..." />
+                    <input type="text" class="form-control" id="portal_link" name="portal_link" placeholder="https://..." maxlength="{{ max_platform_url_length }}" autocapitalize="off" spellcheck="false" />
                   </div>
                   <div class="col-md-3">
                     <label for="username" class="form-label">Username</label>
@@ -135,6 +135,7 @@
                           <i class="icon-base ri ri-draggable icon-18px"></i>
                         </span>
                         <textarea class="d-none portal-comments-source" id="portal-comments-{{ portal.id }}">{{ portal.comments }}</textarea>
+                        <textarea class="d-none portal-link-source" id="portal-link-{{ portal.id }}">{{ portal.portal_link }}</textarea>
                       </td>
                       <td>{{ portal.portal_name }}</td>
                       <td>
@@ -154,7 +155,6 @@
                           title="Edit"
                           data-portal-id="{{ portal.id }}"
                           data-portal-name="{{ portal.portal_name }}"
-                          data-portal-link="{{ portal.portal_link }}"
                           data-username="{{ portal.username }}"
                           data-password="{{ portal.password }}">
                           <i class="ri ri-pencil-line"></i>
@@ -215,7 +215,7 @@
                 </div>
                 <div class="col-md-6">
                   <label for="edit_portal_link" class="form-label">Portal link</label>
-                  <input type="url" class="form-control" id="edit_portal_link" name="portal_link" placeholder="https://..." />
+                  <input type="text" class="form-control" id="edit_portal_link" name="portal_link" placeholder="https://..." maxlength="{{ max_platform_url_length }}" autocapitalize="off" spellcheck="false" />
                 </div>
                 <div class="col-md-6">
                   <label for="edit_username" class="form-label">Username</label>
@@ -289,7 +289,8 @@
           button.addEventListener('click', function () {
             document.getElementById('edit_portal_id').value = button.dataset.portalId;
             document.getElementById('edit_portal_name').value = button.dataset.portalName;
-            document.getElementById('edit_portal_link').value = button.dataset.portalLink || '';
+            var linkSource = document.getElementById('portal-link-' + button.dataset.portalId);
+            document.getElementById('edit_portal_link').value = linkSource ? linkSource.value : '';
             document.getElementById('edit_username').value = button.dataset.username || '';
             document.getElementById('edit_password').value = button.dataset.password || '';
             var commentsSource = document.getElementById('portal-comments-' + button.dataset.portalId);

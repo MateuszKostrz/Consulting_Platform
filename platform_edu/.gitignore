@@ -10,3 +10,6 @@ rag_env/
 media/
 staticfiles/
 logs/
+data/backups/*.dump
+data/backups/media_*.tar.gz
+data/student_exports/*.zip

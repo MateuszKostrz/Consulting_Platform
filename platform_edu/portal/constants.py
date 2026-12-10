@@ -88,6 +88,9 @@ BUDGET_CURRENCY_CHOICES = [
 
 DEFAULT_BUDGET_CURRENCY = 'USD'
 
+# Long SSO / application portal URLs (database URLField max_length).
+MAX_PLATFORM_URL_LENGTH = 2048
+
 MAX_UPLOAD_SIZE = 30 * 1024 * 1024
 ALLOWED_UPLOAD_EXTENSIONS = {'.pdf', '.doc', '.docx'}
 MAX_PROFILE_PHOTO_SIZE = 5 * 1024 * 1024

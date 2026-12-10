@@ -61,12 +61,15 @@
                     <input type="hidden" name="slot" value="{{ session.slot }}" />
                     <label for="meeting_link_{{ session.slot }}" class="form-label">Meeting link</label>
                     <input
-                      type="url"
+                      type="text"
                       class="form-control mb-3"
                       id="meeting_link_{{ session.slot }}"
                       name="meeting_link"
                       value="{{ session.meeting_link }}"
-                      placeholder="https://zoom.us/j/..." />
+                      placeholder="https://zoom.us/j/..."
+                      maxlength="{{ max_platform_url_length }}"
+                      autocapitalize="off"
+                      spellcheck="false" />
                     <button type="submit" class="btn btn-primary">Save meeting link</button>
                   </form>
                   {% elif session.has_meeting_link %}

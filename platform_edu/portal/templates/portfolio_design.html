@@ -99,12 +99,15 @@
                 <div class="mb-4">
                   <label for="google_doc_url" class="form-label">Google Doc link</label>
                   <input
-                    type="url"
+                    type="text"
                     class="form-control"
                     id="google_doc_url"
                     name="google_doc_url"
                     value="{{ portfolio.google_doc_url }}"
-                    placeholder="https://docs.google.com/document/d/..." />
+                    placeholder="https://docs.google.com/document/d/..."
+                    maxlength="{{ max_platform_url_length }}"
+                    autocapitalize="off"
+                    spellcheck="false" />
                 </div>
                 <div>
                   <label for="student_comments" class="form-label">Student comments</label>

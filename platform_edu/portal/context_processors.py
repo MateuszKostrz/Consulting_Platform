@@ -1,6 +1,6 @@
 from django.urls import resolve, reverse
 
-from .constants import PHONE_COUNTRY_CODES
+from .constants import MAX_PLATFORM_URL_LENGTH, PHONE_COUNTRY_CODES
 from .profile_access import (
     get_admin_viewing_student,
     get_admin_viewing_student_id,
@@ -113,4 +113,5 @@ def consulting_context(request):
             if viewing_student else ''
         ),
         'phone_country_codes': PHONE_COUNTRY_CODES if show_admin_ui else [],
+        'max_platform_url_length': MAX_PLATFORM_URL_LENGTH,
     }

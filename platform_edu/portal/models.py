@@ -8,9 +8,10 @@ from django.utils import timezone
 
 from .constants import (
     DEADLINE_TIMEZONE_CHOICES,
-    HOME_DOCUMENT_TYPE_CHOICES,
-    RESULT_DOCUMENT_TYPE_CHOICES,
     DOCUMENT_TRACKER_STATUS_CHOICES,
+    HOME_DOCUMENT_TYPE_CHOICES,
+    MAX_PLATFORM_URL_LENGTH,
+    RESULT_DOCUMENT_TYPE_CHOICES,
     TASK_TRACKER_STATUS_CHOICES,
 )
 
@@ -534,7 +535,7 @@ class DocumentTrackerCell(models.Model):
 class StudentTodo(models.Model):
     name = models.CharField(max_length=200)
     due_date = models.DateField()
-    link = models.URLField(max_length=500, blank=True, default='')
+    link = models.URLField(max_length=MAX_PLATFORM_URL_LENGTH, blank=True, default='')
     student = models.ForeignKey(
         PlatformUser,
         on_delete=models.CASCADE,
@@ -612,7 +613,7 @@ class PortfolioDesign(models.Model):
         on_delete=models.CASCADE,
         related_name='portfolio_design',
     )
-    google_doc_url = models.URLField(max_length=500, blank=True, default='')
+    google_doc_url = models.URLField(max_length=MAX_PLATFORM_URL_LENGTH, blank=True, default='')
     student_comments = models.TextField(blank=True, default='')
     is_unlocked = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -747,9 +748,13 @@ class ProfileNarrative(models.Model):
         related_name='profile_narrative',
     )
     is_unlocked = models.BooleanField(default=False)
-    personal_statement_google_doc_url = models.URLField(max_length=500, blank=True, default='')
-    cv_google_doc_url = models.URLField(max_length=500, blank=True, default='')
-    application_essays_google_doc_url = models.URLField(max_length=500, blank=True, default='')
+    personal_statement_google_doc_url = models.URLField(
+        max_length=MAX_PLATFORM_URL_LENGTH, blank=True, default='',
+    )
+    cv_google_doc_url = models.URLField(max_length=MAX_PLATFORM_URL_LENGTH, blank=True, default='')
+    application_essays_google_doc_url = models.URLField(
+        max_length=MAX_PLATFORM_URL_LENGTH, blank=True, default='',
+    )
     document_links = models.JSONField(blank=True, default=dict)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -799,7 +804,7 @@ class ApplicationLogisticsPortal(models.Model):
         related_name='application_logistics_portals',
     )
     portal_name = models.CharField(max_length=200)
-    portal_link = models.URLField(max_length=500, blank=True, default='')
+    portal_link = models.URLField(max_length=MAX_PLATFORM_URL_LENGTH, blank=True, default='')
     username = models.CharField(max_length=200, blank=True, default='')
     password = models.CharField(max_length=200, blank=True, default='')
     comments = models.TextField(blank=True, default='')
@@ -847,7 +852,7 @@ class InterviewPrepSession(models.Model):
         related_name='interview_prep_sessions',
     )
     slot = models.PositiveSmallIntegerField()
-    meeting_link = models.URLField(max_length=500, blank=True, default='')
+    meeting_link = models.URLField(max_length=MAX_PLATFORM_URL_LENGTH, blank=True, default='')
     feedback_file = models.FileField(
         upload_to='interview_prep/feedback/',
         blank=True,
